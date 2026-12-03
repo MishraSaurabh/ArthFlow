@@ -492,17 +492,17 @@ export default function App() {
       }
 
       await deleteRecords(
-        "http://localhost:5000/api/transactions",
+        `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/transactions`,
         transactions
       );
 
       await deleteRecords(
-        "http://localhost:5000/api/goals",
+        `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/goals`,
         goals
       );
 
       await deleteRecords(
-        "http://localhost:5000/api/recurring",
+        `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/recurring`,
         recurring
       );
 

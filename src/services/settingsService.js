@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/settings";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/settings`;
 
 function getHeaders() {
   const token = localStorage.getItem("arthflow_token");

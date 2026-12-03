@@ -120,7 +120,7 @@ export default function SettingsPanel({
 
         // Import transactions
         for (const tx of data.transactions || []) {
-          const response = await fetch("http://localhost:5000/api/transactions", {
+          const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/transactions`, {
             method: "POST",
             headers,
             body: JSON.stringify(tx),
@@ -134,7 +134,7 @@ export default function SettingsPanel({
 
         // Import goals
         for (const goal of data.goals || []) {
-          const response = await fetch("http://localhost:5000/api/goals", {
+          const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/goals`, {
             method: "POST",
             headers,
             body: JSON.stringify(goal),
@@ -148,7 +148,7 @@ export default function SettingsPanel({
 
         // Import recurring transactions
         for (const item of data.recurring || []) {
-          const response = await fetch("http://localhost:5000/api/recurring", {
+          const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/recurring`, {
             method: "POST",
             headers,
             body: JSON.stringify(item),
