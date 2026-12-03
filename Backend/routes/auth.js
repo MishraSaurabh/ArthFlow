@@ -49,14 +49,20 @@ router.post("/signup", async (req, res) => {
 
     const passwordHash = await bcrypt.hash(password, 10);
 
+    const [idResult] = await req.db.query(
+      "INSERT INTO user_id_generator () VALUES ()"
+    );
+
+    const userId = idResult.insertId;
+
     const [result] = await req.db.query(
-      "INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?)",
-      [full_name.trim(), normalizedEmail, passwordHash]
+      "INSERT INTO users (id, full_name, email, password_hash) VALUES (?, ?, ?, ?)",
+      [userId, full_name.trim(), normalizedEmail, passwordHash]
     );
 
     return res.status(201).json({
       message: "Registration successful. Please login.",
-      userId: result.insertId,
+      userId: userId,
     });
   } catch (error) {
     console.error("Signup error:", error);
